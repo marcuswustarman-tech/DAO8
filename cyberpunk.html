@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赛博朋克 - DAO8</title>
+    <link rel="stylesheet" href="css/cyberpunk.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">◄ 返回</a>
+
+    <!-- 多层背景画布 -->
+    <canvas id="gridCanvas"></canvas>
+    <canvas id="glitchCanvas"></canvas>
+    <canvas id="matrixCanvas"></canvas>
+    <canvas id="particleCanvas"></canvas>
+    <canvas id="scanCanvas"></canvas>
+
+    <!-- 全息UI面板 -->
+    <div class="hud-container">
+        <div class="hud-panel top-left">
+            <div class="hud-title">SYSTEM STATUS</div>
+            <div class="data-line"><span class="label">CPU:</span> <span class="value" id="cpu">0%</span></div>
+            <div class="data-line"><span class="label">MEM:</span> <span class="value" id="mem">0%</span></div>
+            <div class="data-line"><span class="label">NET:</span> <span class="value status-ok">ONLINE</span></div>
+        </div>
+
+        <div class="hud-panel top-right">
+            <div class="hud-title">LOCATION</div>
+            <div class="data-line"><span class="label">CITY:</span> <span class="value">NEO TOKYO</span></div>
+            <div class="data-line"><span class="label">TIME:</span> <span class="value" id="time">00:00:00</span></div>
+            <div class="data-line"><span class="label">ZONE:</span> <span class="value">UTC+9</span></div>
+        </div>
+
+        <div class="hud-panel bottom-left">
+            <div class="hud-title">DATA STREAM</div>
+            <div class="data-stream" id="dataStream"></div>
+        </div>
+
+        <div class="hud-panel bottom-right">
+            <div class="hud-title">NETWORK NODES</div>
+            <div class="node-indicator">
+                <div class="node active"></div>
+                <div class="node active"></div>
+                <div class="node active"></div>
+                <div class="node"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 中心内容 -->
+    <div class="content-wrapper">
+        <h1 class="cyber-title">
+            <span class="glitch" data-text="CYBERPUNK">CYBERPUNK</span>
+        </h1>
+        <p class="cyber-subtitle">赛博朋克 · 霓虹之城 · 数字未来</p>
+
+        <div class="blog-content">
+            <div class="blog-card">
+                <div class="card-header">
+                    <span class="card-icon">▶</span>
+                    <h3>欢迎来到未来</h3>
+                </div>
+                <p>在霓虹闪烁的城市中，数据如雨般倾泻而下。这是一个高科技低生活的世界，人机界限正在消失...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/cyberpunk.js"></script>
+</body>
+</html>

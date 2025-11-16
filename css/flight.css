@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+    cursor: none;
+}
+
+#game-container {
+    width: 100%;
+    height: 100%;
+}
+
+.back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* 游戏UI */
+.game-ui {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* 距离显示 */
+.distance-display {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    text-align: right;
+    pointer-events: none;
+}
+
+.distance-value {
+    font-size: 3rem;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    line-height: 1;
+}
+
+.distance-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 5px;
+    letter-spacing: 2px;
+}
+
+/* 游戏状态 */
+.game-status {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+}
+
+.game-status.show {
+    opacity: 1;
+}
+
+.status-message {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.restart-btn {
+    padding: 15px 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(255, 0, 0, 0.3);
+    border: 2px solid rgba(255, 0, 0, 0.8);
+    cursor: pointer;
+    transition: all 0.3s;
+    pointer-events: all;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    backdrop-filter: blur(10px);
+}
+
+.restart-btn:hover {
+    background: rgba(255, 0, 0, 0.5);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+    transform: scale(1.05);
+}
+
+.restart-btn:active {
+    transform: scale(0.95);
+}
+
+/* 提示文本 */
+.hint-text {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 2px;
+    animation: hintPulse 2s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+}
+
+/* 自定义光标（十字准星） */
+body::before {
+    content: '';
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    left: var(--mouse-x, 50%);
+    top: var(--mouse-y, 50%);
+    transform: translate(-50%, -50%);
+    transition: all 0.1s ease-out;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    width: 2px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    z-index: 10000;
+    left: var(--mouse-x, 50%);
+    top: var(--mouse-y, 50%);
+    transform: translate(-50%, -50%);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .distance-value {
+        font-size: 2rem;
+    }
+
+    .status-message {
+        font-size: 2.5rem;
+    }
+
+    .restart-btn {
+        padding: 12px 40px;
+        font-size: 1rem;
+    }
+
+    .hint-text {
+        font-size: 0.9rem;
+        bottom: 20px;
+    }
+
+    body {
+        cursor: auto;
+    }
+
+    body::before,
+    body::after {
+        display: none;
+    }
+}

@@ -1,0 +1,426 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+#roadCanvas { z-index: 1; }
+#particleCanvas { z-index: 2; pointer-events: none; }
+#glowCanvas { z-index: 3; pointer-events: none; opacity: 0.8; }
+
+.back-btn {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    z-index: 100;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 12px 25px;
+    background: rgba(255, 0, 0, 0.2);
+    border: 2px solid rgba(255, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.back-btn:hover {
+    background: rgba(255, 0, 0, 0.4);
+    border-color: #ff0000;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+    transform: translateX(-5px);
+}
+
+/* 仪表盘 */
+.dashboard {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.speedometer {
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid #ff0000;
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 0 30px rgba(255, 0, 0, 0.5),
+        inset 0 0 30px rgba(255, 0, 0, 0.2);
+    position: relative;
+}
+
+.speedometer::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        #ff0000 0deg,
+        #ff6600 90deg,
+        #ffff00 180deg,
+        #00ff00 270deg,
+        #ff0000 360deg
+    );
+    opacity: 0.3;
+    z-index: -1;
+    animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.speed-value {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ff0000;
+    text-shadow: 0 0 20px #ff0000;
+    font-family: 'Courier New', monospace;
+}
+
+.speed-label {
+    font-size: 0.8rem;
+    color: #888;
+    letter-spacing: 2px;
+}
+
+.controls {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    min-width: 200px;
+}
+
+.control-item {
+    margin-bottom: 15px;
+}
+
+.control-item:last-child {
+    margin-bottom: 0;
+}
+
+.control-item label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.control-item input[type="range"] {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 0, 0, 0.3);
+    outline: none;
+    -webkit-appearance: none;
+    border-radius: 2px;
+}
+
+.control-item input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #ff0000;
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff0000;
+    transition: all 0.3s;
+}
+
+.control-item input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.3);
+    box-shadow: 0 0 20px #ff0000;
+}
+
+/* 中心内容 */
+.content-wrapper {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    text-align: center;
+    max-width: 800px;
+    width: 90%;
+}
+
+.main-title {
+    font-size: 6rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    line-height: 1;
+}
+
+.title-word {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff0000, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 40px rgba(255, 0, 0, 0.5);
+    animation: titlePulse 2s ease-in-out infinite alternate;
+}
+
+.title-word:nth-child(2) {
+    background: linear-gradient(90deg, #ffffff, #00ffff);
+    animation-delay: 0.5s;
+}
+
+@keyframes titlePulse {
+    0% {
+        filter: brightness(1) blur(0px);
+        transform: scale(1);
+    }
+    100% {
+        filter: brightness(1.3) blur(1px);
+        transform: scale(1.05);
+    }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #888;
+    margin-bottom: 40px;
+    letter-spacing: 3px;
+}
+
+/* 按钮 */
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ff0000, #ff6600);
+    color: #fff;
+    box-shadow: 0 5px 20px rgba(255, 0, 0, 0.4);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 8px 30px rgba(255, 0, 0, 0.6);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
+}
+
+.btn-icon {
+    font-size: 1.5rem;
+    z-index: 1;
+}
+
+.btn span {
+    z-index: 1;
+}
+
+/* 信息卡片 */
+.info-card {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(255, 0, 0, 0.3);
+    border-left: 5px solid #ff0000;
+    padding: 30px;
+    backdrop-filter: blur(15px);
+    text-align: left;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.info-card h3 {
+    color: #ff0000;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ff0000;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 音效控制 */
+.sound-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 100;
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(255, 0, 0, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.sound-toggle:hover {
+    background: rgba(255, 0, 0, 0.3);
+    border-color: #ff0000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    transform: scale(1.1);
+}
+
+#soundIcon {
+    font-size: 1.8rem;
+    filter: grayscale(1);
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+    .dashboard {
+        top: 100px;
+        right: 20px;
+    }
+
+    .speedometer {
+        width: 120px;
+        height: 120px;
+    }
+
+    .speed-value {
+        font-size: 2.5rem;
+    }
+
+    .main-title {
+        font-size: 3rem;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard,
+    .sound-toggle {
+        display: none;
+    }
+
+    .main-title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+    }
+
+    .info-card {
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}

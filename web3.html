@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web3 - DAO8</title>
+    <link rel="stylesheet" href="css/web3.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← EXIT</a>
+
+    <!-- 3D 容器 -->
+    <div id="three-container"></div>
+
+    <!-- 粒子星云背景 -->
+    <canvas id="nebulaCanvas"></canvas>
+    <canvas id="particleCanvas"></canvas>
+    <canvas id="cryptoRainCanvas"></canvas>
+
+    <!-- Web3 钱包连接按钮 -->
+    <div class="wallet-connect" onclick="connectWallet()">
+        <span class="wallet-icon">🔗</span>
+        <span class="wallet-text">CONNECT WALLET</span>
+    </div>
+
+    <!-- NFT 画廊 -->
+    <div class="nft-gallery">
+        <div class="gallery-title">NFT GALLERY</div>
+        <div class="nft-grid" id="nftGrid"></div>
+    </div>
+
+    <!-- 区块链网络状态 -->
+    <div class="network-status">
+        <div class="status-header">
+            <span class="status-label">NETWORK</span>
+            <span class="status-value">Ethereum Mainnet</span>
+        </div>
+        <div class="status-item">
+            <span>Gas Price:</span>
+            <span id="gasPrice">--</span>
+        </div>
+        <div class="status-item">
+            <span>Block Height:</span>
+            <span id="blockHeight">--</span>
+        </div>
+        <div class="status-item">
+            <span>TPS:</span>
+            <span id="tps">--</span>
+        </div>
+    </div>
+
+    <!-- 加密货币符号雨 -->
+    <div class="crypto-symbols" id="cryptoSymbols"></div>
+
+    <!-- 中心内容 -->
+    <div class="content-wrapper">
+        <h1 class="web3-title">
+            <span class="gradient-text">WEB3</span>
+        </h1>
+        <p class="web3-subtitle">去中心化 · 区块链 · 元宇宙</p>
+
+        <div class="feature-cards">
+            <div class="feature-card" data-tilt>
+                <div class="card-icon">⛓️</div>
+                <h3>Blockchain</h3>
+                <p>分布式账本技术，构建信任基础</p>
+                <div class="card-glow"></div>
+            </div>
+
+            <div class="feature-card" data-tilt>
+                <div class="card-icon">💎</div>
+                <h3>NFT</h3>
+                <p>数字资产确权，创造稀缺价值</p>
+                <div class="card-glow"></div>
+            </div>
+
+            <div class="feature-card" data-tilt>
+                <div class="card-icon">🌐</div>
+                <h3>Metaverse</h3>
+                <p>虚拟世界，无限可能</p>
+                <div class="card-glow"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 传送门效果 -->
+    <canvas id="portalCanvas"></canvas>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/web3.js"></script>
+</body>
+</html>

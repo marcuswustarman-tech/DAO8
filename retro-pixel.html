@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>复古像素 - DAO8</title>
+    <link rel="stylesheet" href="css/retro-pixel.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← BACK</a>
+
+    <!-- 多层视差背景 -->
+    <div class="parallax-container">
+        <canvas id="starsCanvas" class="parallax-layer" data-speed="0.2"></canvas>
+        <canvas id="mountainsCanvas" class="parallax-layer" data-speed="0.5"></canvas>
+        <canvas id="cloudsCanvas" class="parallax-layer" data-speed="0.7"></canvas>
+        <canvas id="cityCanvas" class="parallax-layer" data-speed="1"></canvas>
+        <canvas id="birdsCanvas" class="parallax-layer" data-speed="1.2"></canvas>
+    </div>
+
+    <!-- CRT 效果层 -->
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+
+    <!-- 游戏机框架 -->
+    <div class="arcade-frame">
+        <div class="frame-top">
+            <div class="led red"></div>
+            <div class="led green"></div>
+            <div class="led yellow"></div>
+            <span class="arcade-title">RETRO BLOG v1.0</span>
+        </div>
+    </div>
+
+    <!-- 像素计分板 -->
+    <div class="scoreboard">
+        <div class="score-item">
+            <span class="score-label">SCORE</span>
+            <span class="score-value" id="score">000000</span>
+        </div>
+        <div class="score-item">
+            <span class="score-label">HI-SCORE</span>
+            <span class="score-value">999999</span>
+        </div>
+        <div class="score-item">
+            <span class="score-label">LEVEL</span>
+            <span class="score-value" id="level">01</span>
+        </div>
+    </div>
+
+    <!-- 中心内容 -->
+    <div class="content-wrapper">
+        <h1 class="pixel-title">
+            <span class="letter">R</span>
+            <span class="letter">E</span>
+            <span class="letter">T</span>
+            <span class="letter">R</span>
+            <span class="letter">O</span>
+        </h1>
+        <p class="pixel-subtitle">• 复古像素风格 •</p>
+
+        <div class="game-screen">
+            <div class="pixel-card">
+                <div class="card-header">
+                    <span class="pixel-icon">▶</span>
+                    <h3>欢迎来到8-bit时代</h3>
+                </div>
+                <p>那是一个简单而纯粹的年代，每个像素都承载着无限的想象力...</p>
+                <div class="pixel-divider"></div>
+                <button class="pixel-btn" onclick="createFirework()">按下START</button>
+            </div>
+        </div>
+
+        <!-- 像素角色 -->
+        <canvas id="characterCanvas"></canvas>
+    </div>
+
+    <!-- 音效开关 -->
+    <div class="sound-toggle" onclick="toggleSound()">
+        <span id="soundIcon">🔊</span>
+    </div>
+
+    <script src="js/retro-pixel.js"></script>
+</body>
+</html>

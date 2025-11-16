@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>莫比乌斯环 - DAO8</title>
+    <link rel="stylesheet" href="css/mobius.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← RETURN</a>
+
+    <!-- 3D 容器 -->
+    <div id="three-container"></div>
+
+    <!-- 粒子流动层 -->
+    <canvas id="particleFlowCanvas"></canvas>
+
+    <!-- 控制面板 -->
+    <div class="control-panel">
+        <div class="control-item">
+            <label>旋转速度</label>
+            <input type="range" id="rotationSpeed" min="0" max="5" step="0.1" value="1">
+        </div>
+        <div class="control-item">
+            <label>粒子密度</label>
+            <input type="range" id="particleDensity" min="10" max="200" step="10" value="100">
+        </div>
+        <div class="control-item">
+            <label>环境模式</label>
+            <button id="toggleMode" onclick="toggleMode()">日间</button>
+        </div>
+    </div>
+
+    <!-- 信息面板 -->
+    <div class="info-panel">
+        <h3>∞ MÖBIUS LOOP</h3>
+        <p>在数学中，莫比乌斯带是一种只有一个面和一条边界的曲面</p>
+        <div class="info-divider"></div>
+        <div class="info-stat">
+            <span class="stat-label">边数</span>
+            <span class="stat-value">1</span>
+        </div>
+        <div class="info-stat">
+            <span class="stat-label">面数</span>
+            <span class="stat-value">1</span>
+        </div>
+        <div class="info-stat">
+            <span class="stat-label">维度</span>
+            <span class="stat-value">∞</span>
+        </div>
+    </div>
+
+    <!-- 交互提示 -->
+    <div class="interaction-hints">
+        <div class="hint">
+            <span class="hint-icon">🖱️</span>
+            <span class="hint-text">拖拽旋转</span>
+        </div>
+        <div class="hint">
+            <span class="hint-icon">🔄</span>
+            <span class="hint-text">滚轮缩放</span>
+        </div>
+        <div class="hint">
+            <span class="hint-icon">👆</span>
+            <span class="hint-text">点击波纹</span>
+        </div>
+    </div>
+
+    <!-- 中心标题 -->
+    <div class="center-title">
+        <h1 class="mobius-title">
+            <span class="infinity">∞</span>
+        </h1>
+        <p class="mobius-subtitle">Eternal · Infinite · Continuous</p>
+    </div>
+
+    <!-- 背景网格 -->
+    <canvas id="gridCanvas"></canvas>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/mobius.js"></script>
+</body>
+</html>

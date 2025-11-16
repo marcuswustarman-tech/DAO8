@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星际穿越 - DAO8</title>
+    <link rel="stylesheet" href="css/flight.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← 返回</a>
+
+    <!-- 3D游戏容器 -->
+    <div id="game-container"></div>
+
+    <!-- 游戏UI -->
+    <div class="game-ui">
+        <!-- 距离显示 -->
+        <div class="distance-display">
+            <div class="distance-value" id="distance">0</div>
+            <div class="distance-label">飞行距离 (M)</div>
+        </div>
+
+        <!-- 游戏状态 -->
+        <div class="game-status" id="gameStatus">
+            <div class="status-message" id="statusMessage"></div>
+            <button class="restart-btn" id="restartBtn" style="display: none;">
+                重新开始
+            </button>
+        </div>
+
+        <!-- 提示信息 -->
+        <div class="hint-text" id="hintText">
+            移动鼠标控制飞机方向
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/flight.js"></script>
+</body>
+</html>

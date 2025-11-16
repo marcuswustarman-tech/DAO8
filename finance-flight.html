@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金融穿越 - DAO8</title>
+    <link rel="stylesheet" href="css/finance-flight.css">
+</head>
+<body>
+    <a href="index.html" class="back-btn">← 返回</a>
+
+    <!-- 顶部行情栏 -->
+    <div class="market-ticker">
+        <div class="ticker-wrapper" id="tickerWrapper">
+            <div class="ticker-item">
+                <span class="symbol">BTC/USD</span>
+                <span class="price" id="btcPrice">$0</span>
+                <span class="change" id="btcChange">+0%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="symbol">ETH/USD</span>
+                <span class="price" id="ethPrice">$0</span>
+                <span class="change" id="ethChange">+0%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="symbol">NASDAQ</span>
+                <span class="price" id="nasdaqPrice">0</span>
+                <span class="change" id="nasdaqChange">+0%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="symbol">S&P500</span>
+                <span class="price" id="sp500Price">0</span>
+                <span class="change" id="sp500Change">+0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 市场状态指示器 -->
+    <div class="market-status" id="marketStatus">
+        <div class="status-icon">📈</div>
+        <div class="status-text" id="marketText">牛市</div>
+        <div class="volatility-bar">
+            <div class="volatility-fill" id="volatilityFill"></div>
+        </div>
+        <div class="volatility-label">市场波动率</div>
+    </div>
+
+    <!-- 3D游戏容器 -->
+    <div id="game-container"></div>
+
+    <!-- 游戏UI -->
+    <div class="game-ui">
+        <!-- 投资组合 -->
+        <div class="portfolio-display">
+            <div class="portfolio-title">投资组合</div>
+            <div class="portfolio-value" id="portfolioValue">$0</div>
+            <div class="roi-display">
+                <span class="roi-label">ROI:</span>
+                <span class="roi-value" id="roiValue">+0%</span>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-mini">
+                    <div class="stat-label">成功避险</div>
+                    <div class="stat-value" id="successCount">0</div>
+                </div>
+                <div class="stat-mini">
+                    <div class="stat-label">交易天数</div>
+                    <div class="stat-value" id="tradingDays">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏状态 -->
+        <div class="game-status" id="gameStatus">
+            <div class="crash-icon">💥</div>
+            <div class="status-message" id="statusMessage">市场崩盘！</div>
+            <div class="final-stats" id="finalStats"></div>
+            <button class="restart-btn" id="restartBtn" style="display: none;">
+                重新交易
+            </button>
+        </div>
+
+        <!-- 提示信息 -->
+        <div class="hint-text" id="hintText">
+            <div>🟢 穿过绿色K线获得收益</div>
+            <div>🔴 躲避红色K线避免亏损</div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/finance-flight.js"></script>
+</body>
+</html>
